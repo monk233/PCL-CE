@@ -64,7 +64,6 @@ public static partial class Config
         [ConfigItem<int>("SystemDebugLinuxProtocol", 0)] public partial int LinuxProtocol { get; set; }
         [ConfigItem<bool>("SystemDebugDelay", false)] public partial bool AddRandomDelay { get; set; }
         [ConfigItem<bool>("SystemDebugSkipCopy", false)] public partial bool DontCopy { get; set; }
-        [ConfigItem<bool>("SystemDebugAllowRestrictedFeature", false)] public partial bool AllowRestrictedFeature { get; set; }
     }
 
     /// <summary>

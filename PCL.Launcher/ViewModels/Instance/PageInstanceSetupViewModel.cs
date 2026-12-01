@@ -693,7 +693,7 @@ public partial class PageInstanceSetupViewModel : ViewModelBase
         try
         {
             return ProfileService.HasMicrosoftProfile
-                   || (Lang.IsFeaturesUnrestricted && ProfileService.Profiles.Count > 0)
+                   || ProfileService.Profiles.Count > 0
                    || !NetworkHelper.IsNetworkAvailable();
         }
         catch
