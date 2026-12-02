@@ -2503,10 +2503,10 @@
     <sys:String x:Key="Select.Instance.Search.NoResult">没有找到与 '{0}' 匹配的实例</sys:String>
     <sys:String x:Key="Select.Instance.Search.ToolTip">输入实例名称或 [游戏版本号] [模组加载器] 进行搜索</sys:String>
     <sys:String x:Key="Select.Instance.Settings">设置</sys:String>
-    <sys:String x:Key="Select.Instance.Sort.Ascending">升序</sys:String>
-    <sys:String x:Key="Select.Instance.Sort.Descending">降序</sys:String>
-    <sys:String x:Key="Select.Instance.Sort.DownloadTime">下载时间</sys:String>
-    <sys:String x:Key="Select.Instance.Sort.Name">名称</sys:String>
+    <sys:String x:Key="Select.Instance.Sort.DownloadTimeAscending">下载时间（升序）</sys:String>
+    <sys:String x:Key="Select.Instance.Sort.DownloadTimeDescending">下载时间（降序）</sys:String>
+    <sys:String x:Key="Select.Instance.Sort.NameAscending">名称（升序）</sys:String>
+    <sys:String x:Key="Select.Instance.Sort.NameDescending">名称（降序）</sys:String>
     <sys:String x:Key="Select.Instance.Unfavorite">取消收藏</sys:String>
 
     <!-- Select.Instance.Card -->

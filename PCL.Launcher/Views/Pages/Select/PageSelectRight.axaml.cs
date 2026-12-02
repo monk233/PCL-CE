@@ -130,25 +130,30 @@ public partial class PageSelectRight : MyPageRight, IRefreshable, IShellShortcut
     private void InitializeSortUi()
     {
         LocalizedText.Bind(
-            ItemSortName,
+            ItemSortNameAscending,
             ContentControl.ContentProperty,
-            () => Lang.Text("Select.Instance.Sort.Name"));
+            () => Lang.Text("Select.Instance.Sort.NameAscending"));
         LocalizedText.Bind(
-            ItemSortDownloadTime,
+            ItemSortNameDescending,
             ContentControl.ContentProperty,
-            () => Lang.Text("Select.Instance.Sort.DownloadTime"));
+            () => Lang.Text("Select.Instance.Sort.NameDescending"));
+        LocalizedText.Bind(
+            ItemSortDownloadTimeAscending,
+            ContentControl.ContentProperty,
+            () => Lang.Text("Select.Instance.Sort.DownloadTimeAscending"));
+        LocalizedText.Bind(
+            ItemSortDownloadTimeDescending,
+            ContentControl.ContentProperty,
+            () => Lang.Text("Select.Instance.Sort.DownloadTimeDescending"));
 
-        var fieldIndex = (int)ViewModel.SortField;
-        if (fieldIndex < 0 || fieldIndex >= ComboSort.ItemCount)
-        {
-            fieldIndex = (int)InstanceSortField.Name;
-            ViewModel.SortField = InstanceSortField.Name;
-        }
+        var sortIndex = (int)ViewModel.SortField * 2 + (ViewModel.SortDescending ? 1 : 0);
+        if (sortIndex < 0 || sortIndex >= ComboSort.ItemCount)
+            sortIndex = 0;
 
         _isSyncingSortUi = true;
         try
         {
-            ComboSort.SelectedIndex = fieldIndex;
+            ComboSort.SelectedIndex = sortIndex;
         }
         finally
         {
@@ -156,35 +161,15 @@ public partial class PageSelectRight : MyPageRight, IRefreshable, IShellShortcut
         }
 
         ComboSort.SelectionChanged += OnSortFieldSelectionChanged;
-        BtnSortDirection.Click += OnSortDirectionClick;
-        SyncSortDirectionUi();
     }
 
     private void OnSortFieldSelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
         if (_isSyncingSortUi || ComboSort.SelectedIndex < 0)
             return;
-        ViewModel.SortField = (InstanceSortField)ComboSort.SelectedIndex;
+        ViewModel.SortField = (InstanceSortField)(ComboSort.SelectedIndex / 2);
+        ViewModel.SortDescending = ComboSort.SelectedIndex % 2 == 1;
         RefreshInstanceList();
-    }
-
-    private void OnSortDirectionClick(object? sender, EventArgs e)
-    {
-        ViewModel.SortDescending = !ViewModel.SortDescending;
-        SyncSortDirectionUi();
-        RefreshInstanceList();
-    }
-
-    private void SyncSortDirectionUi()
-    {
-        BtnSortDirection.SvgIcon = ViewModel.SortDescending
-            ? "lucide/chevron-down"
-            : "lucide/chevron-up";
-        BtnSortDirection.SetLocalizedValue(
-            ToolTip.TipProperty,
-            ViewModel.SortDescending
-                ? "Select.Instance.Sort.Descending"
-                : "Select.Instance.Sort.Ascending");
     }
 
     private void RefreshInstanceList()

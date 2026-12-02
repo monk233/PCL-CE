@@ -2449,10 +2449,10 @@
     <sys:String x:Key="Select.Instance.Search.NoResult">No instances matching '{0}' were found.</sys:String>
     <sys:String x:Key="Select.Instance.Search.ToolTip">Enter instance name or [game version] [mod loader] to search.</sys:String>
     <sys:String x:Key="Select.Instance.Settings">Properties</sys:String>
-    <sys:String x:Key="Select.Instance.Sort.Ascending">Ascending</sys:String>
-    <sys:String x:Key="Select.Instance.Sort.Descending">Descending</sys:String>
-    <sys:String x:Key="Select.Instance.Sort.DownloadTime">Download time</sys:String>
-    <sys:String x:Key="Select.Instance.Sort.Name">Name</sys:String>
+    <sys:String x:Key="Select.Instance.Sort.DownloadTimeAscending">Download time (ascending)</sys:String>
+    <sys:String x:Key="Select.Instance.Sort.DownloadTimeDescending">Download time (descending)</sys:String>
+    <sys:String x:Key="Select.Instance.Sort.NameAscending">Name (ascending)</sys:String>
+    <sys:String x:Key="Select.Instance.Sort.NameDescending">Name (descending)</sys:String>
     <sys:String x:Key="Select.Instance.Unfavorite">Unfavourite</sys:String>
 
     <!-- Select.Instance.Card -->
