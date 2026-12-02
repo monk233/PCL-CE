@@ -23,6 +23,7 @@ public partial class PageSelectRight : MyPageRight, IRefreshable, IShellShortcut
     private bool _isLoadInitialized;
 
     private bool _isRefreshing;
+    private bool _isSyncingSortUi;
     private DateTime _lastInputTime = DateTime.MinValue;
     private bool _refreshed;
     private DispatcherTimer? _reloadTimer;
@@ -38,6 +39,7 @@ public partial class PageSelectRight : MyPageRight, IRefreshable, IShellShortcut
             "Select.Instance.Search.Hint");
         PanVerSearchBox.SetLocalizedValue(ToolTip.TipProperty, "Select.Instance.Search.ToolTip");
         PanVerSearchBox.TextChanged += (_, _) => OnSearchTextChanged();
+        InitializeSortUi();
         DetachedFromVisualTree += (_, _) => StopReloadTimer();
         EnsureLoaderInitialized();
         PageEnter += OnPageEnter;
@@ -122,6 +124,76 @@ public partial class PageSelectRight : MyPageRight, IRefreshable, IShellShortcut
     {
         PageSelectRightViewModel.RefreshInstances(force);
     }
+
+    #region 排序
+
+    private void InitializeSortUi()
+    {
+        LocalizedText.Bind(
+            ItemSortName,
+            ContentControl.ContentProperty,
+            () => Lang.Text("Select.Instance.Sort.Name"));
+        LocalizedText.Bind(
+            ItemSortDownloadTime,
+            ContentControl.ContentProperty,
+            () => Lang.Text("Select.Instance.Sort.DownloadTime"));
+
+        var fieldIndex = (int)ViewModel.SortField;
+        if (fieldIndex < 0 || fieldIndex >= ComboSort.ItemCount)
+        {
+            fieldIndex = (int)InstanceSortField.Name;
+            ViewModel.SortField = InstanceSortField.Name;
+        }
+
+        _isSyncingSortUi = true;
+        try
+        {
+            ComboSort.SelectedIndex = fieldIndex;
+        }
+        finally
+        {
+            _isSyncingSortUi = false;
+        }
+
+        ComboSort.SelectionChanged += OnSortFieldSelectionChanged;
+        BtnSortDirection.Click += OnSortDirectionClick;
+        SyncSortDirectionUi();
+    }
+
+    private void OnSortFieldSelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (_isSyncingSortUi || ComboSort.SelectedIndex < 0)
+            return;
+        ViewModel.SortField = (InstanceSortField)ComboSort.SelectedIndex;
+        RefreshInstanceList();
+    }
+
+    private void OnSortDirectionClick(object? sender, EventArgs e)
+    {
+        ViewModel.SortDescending = !ViewModel.SortDescending;
+        SyncSortDirectionUi();
+        RefreshInstanceList();
+    }
+
+    private void SyncSortDirectionUi()
+    {
+        BtnSortDirection.SvgIcon = ViewModel.SortDescending
+            ? "lucide/chevron-down"
+            : "lucide/chevron-up";
+        BtnSortDirection.SetLocalizedValue(
+            ToolTip.TipProperty,
+            ViewModel.SortDescending
+                ? "Select.Instance.Sort.Descending"
+                : "Select.Instance.Sort.Ascending");
+    }
+
+    private void RefreshInstanceList()
+    {
+        if (InstanceList.mcInstanceListLoader.State == LoadState.Finished)
+            McInstanceListUi(InstanceList.mcInstanceListLoader);
+    }
+
+    #endregion
 
     #region 搜索
 

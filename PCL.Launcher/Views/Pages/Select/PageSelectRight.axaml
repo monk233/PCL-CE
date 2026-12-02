@@ -9,11 +9,30 @@
     <Grid>
         <Grid x:Name="PanAllBack"
               RowDefinitions="Auto,*">
-            <ui:MySearchBox x:Name="PanVerSearchBox"
-                            Grid.Row="0"
-                            Margin="25,15,25,12"
-                            IsVisible="{Binding IsSearchBoxVisible}"
-                            VerticalAlignment="Top" />
+            <Grid Grid.Row="0"
+                  Margin="25,15,25,12"
+                  ColumnDefinitions="*,Auto,Auto"
+                  IsVisible="{Binding IsSearchBoxVisible}">
+                <ui:MySearchBox x:Name="PanVerSearchBox"
+                                Grid.Column="0"
+                                VerticalAlignment="Top" />
+                <ui:MyComboBox x:Name="ComboSort"
+                               Grid.Column="1"
+                               Width="150"
+                               Height="40"
+                               Margin="10,0,0,0"
+                               VerticalAlignment="Top">
+                    <ui:MyComboBoxItem x:Name="ItemSortName" />
+                    <ui:MyComboBoxItem x:Name="ItemSortDownloadTime" />
+                </ui:MyComboBox>
+                <ui:MyIconButton x:Name="BtnSortDirection"
+                                 Grid.Column="2"
+                                 Width="40"
+                                 Height="40"
+                                 Margin="8,0,0,0"
+                                 VerticalAlignment="Top"
+                                 SvgIcon="lucide/chevron-up" />
+            </Grid>
             <ui:MyScrollViewer x:Name="PanBack"
                                Grid.Row="1"
                                IsVisible="{Binding IsBackVisible}"

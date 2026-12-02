@@ -81,6 +81,41 @@ public partial class PageSelectRightViewModel : ViewModelBase
 
     [ObservableProperty] public partial bool ShowHidden { get; set; }
 
+    /// <summary>当前分组内实例的排序字段。</summary>
+    public InstanceSortField SortField
+    {
+        get => (InstanceSortField)Config.Preference.InstanceSortField;
+        set => Config.Preference.InstanceSortField = (int)value;
+    }
+
+    /// <summary>是否按降序排列。</summary>
+    public bool SortDescending
+    {
+        get => Config.Preference.InstanceSortDescending;
+        set => Config.Preference.InstanceSortDescending = value;
+    }
+
+    /// <summary>按当前排序设置在分组内排列实例；同名实例保持稳定的名称顺序。</summary>
+    public IReadOnlyList<McInstance> SortInstances(IEnumerable<McInstance> instances)
+    {
+        IOrderedEnumerable<McInstance> ordered = SortField switch
+        {
+            InstanceSortField.DownloadTime => SortDescending
+                ? instances.OrderByDescending(instance => instance.DownloadTime)
+                : instances.OrderBy(instance => instance.DownloadTime),
+            _ => SortDescending
+                ? instances.OrderByDescending(
+                    instance => instance.Name,
+                    StringComparer.CurrentCultureIgnoreCase)
+                : instances.OrderBy(
+                    instance => instance.Name,
+                    StringComparer.CurrentCultureIgnoreCase)
+        };
+        return ordered
+            .ThenBy(instance => instance.Name, StringComparer.CurrentCultureIgnoreCase)
+            .ToList();
+    }
+
     /// <summary>按实例分类重新分组并计算搜索/隐藏空态。</summary>
     public void RefreshGroups()
     {
@@ -96,10 +131,8 @@ public partial class PageSelectRightViewModel : ViewModelBase
         {
             if (card.Key == McInstanceCardType.Hidden != ShowHidden)
                 continue;
-            var filtered = card
-                .Value
-                .Where(instance => MatchesSearch(instance, searchText))
-                .ToList();
+            var filtered = SortInstances(
+                card.Value.Where(instance => MatchesSearch(instance, searchText)));
             if (filtered.Count == 0)
                 continue;
 
@@ -506,4 +539,14 @@ public sealed record InstanceCardGroup(
     IReadOnlyList<McInstance> Instances)
 {
     public string Title => PageSelectRightViewModel.GetCardTitle(this);
+}
+
+/// <summary>实例选择页支持的排序字段。</summary>
+public enum InstanceSortField
+{
+    /// <summary>按实例名称。</summary>
+    Name = 0,
+
+    /// <summary>按下载时间。</summary>
+    DownloadTime = 1
 }

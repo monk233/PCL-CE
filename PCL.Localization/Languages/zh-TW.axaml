@@ -2449,6 +2449,10 @@
     <sys:String x:Key="Select.Instance.Search.NoResult">沒有找到與 '{0}' 匹配的實例</sys:String>
     <sys:String x:Key="Select.Instance.Search.ToolTip">輸入實例名稱或 [遊戲版本號] [模組載入器] 進行搜尋</sys:String>
     <sys:String x:Key="Select.Instance.Settings">設定</sys:String>
+    <sys:String x:Key="Select.Instance.Sort.Ascending">升序</sys:String>
+    <sys:String x:Key="Select.Instance.Sort.Descending">降序</sys:String>
+    <sys:String x:Key="Select.Instance.Sort.DownloadTime">下載時間</sys:String>
+    <sys:String x:Key="Select.Instance.Sort.Name">名稱</sys:String>
     <sys:String x:Key="Select.Instance.Unfavorite">從我的最愛中移除</sys:String>
 
     <!-- Select.Instance.Card -->

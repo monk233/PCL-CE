@@ -36,6 +36,29 @@ public class McInstance
     /// <summary>实例的发布时间。</summary>
     public DateTime releaseTime = new(1970, 1, 1, 15, 0, 0);
 
+    /// <summary>缓存后的实例下载时间。</summary>
+    private DateTime? _downloadTime;
+
+    /// <summary>实例的下载时间，取实例文件夹的创建时间作为近似值。首次访问时读取并缓存。</summary>
+    public DateTime DownloadTime
+    {
+        get
+        {
+            if (_downloadTime is not null) return _downloadTime.Value;
+            try
+            {
+                _downloadTime = Directory.GetCreationTime(PathInstance);
+            }
+            catch (Exception ex)
+            {
+                LauncherCommon.Log(ex, $"读取实例创建时间失败：{PathInstance}");
+                _downloadTime = DateTime.MinValue;
+            }
+
+            return _downloadTime.Value;
+        }
+    }
+
     /// <summary>该实例的列表检查原始结果，不受自定义影响。</summary>
     public McInstanceState state = McInstanceState.Error;
 

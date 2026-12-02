@@ -231,6 +231,16 @@ public static partial class Config
         [ConfigItem<bool>("DetailedInstanceClassification", false, ConfigSource.Local)] public partial bool DetailedInstanceClassification {  get; set; }
 
         /// <summary>
+        /// 实例选择页的排序字段：0 为按名称，1 为按下载时间。
+        /// </summary>
+        [ConfigItem<int>("UiInstanceSortField", 0, ConfigSource.Local)] public partial int InstanceSortField { get; set; }
+
+        /// <summary>
+        /// 实例选择页是否按降序排列。
+        /// </summary>
+        [ConfigItem<bool>("UiInstanceSortDescending", false, ConfigSource.Local)] public partial bool InstanceSortDescending { get; set; }
+
+        /// <summary>
         /// 本地化配置。
         /// </summary>
         [ConfigGroup("Localization", ConfigSource.Local)] partial class LocalizationConfigGroup
